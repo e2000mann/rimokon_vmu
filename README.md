@@ -8,3 +8,5 @@ The goal of this repository is to create a VMU program based off the song "Remot
 - LibPerspective: https://slum.online/dreamcast/
 - DreamPotato emulator: https://github.com/RikkiGibson/DreamPotato
 
+# Requirements
+- Inside /lib, add libkcommon, libperspective, and sfr.i from LibPerspective
