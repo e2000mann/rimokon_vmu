@@ -14,7 +14,7 @@
 	reti	
 
 	.org	$1b
-	jmpf	t1int
+	reti
 	
 	.org	$23
 	reti	
@@ -74,11 +74,23 @@ goodbye:
 p3_pressed              =       $4
 p3_last_input           =       $5
 
+; Music bytes
+song_active				=		$60
+note_index				=		$61
+note_timer				=		$62
+delay_lo				=		$63
+delay_hi				=		$64
+
+; to generate BPM: 40400 / (speed_lo * speed_hi)
+speed_lo				=		168
+speed_hi				=		2
+
 ;=======================;
 ;     Main Program      ;
 ;=======================;
 start:
 	clr1 ie,7
+	mov #$7f, sp
 	mov #$a1,ocr
 	mov #$09,mcr
 	mov #$80,vccr
@@ -86,16 +98,39 @@ start:
 	clr1 p1,7
 	mov #$ff,p3
 	set1 ie,7
+	mov #speed_lo, delay_lo
+	mov #speed_hi, delay_hi
+	callf Music_Start
 
-Main_Loop:
+	; initial image load
 	P_Draw_Background_Constant Len_img_1
 	P_Blit_Screen
+	mov #$01,ocr	; RC clock, /12 (drawing calls switch back to quartz, so set this after them)
+
+Main_Loop:
+    dec     delay_lo
+    ld      delay_lo
+    bnz     .Skip_Music
+    mov     #speed_lo, delay_lo
+
+    dec     delay_hi
+    ld      delay_hi
+    bnz     .Skip_Music
+    mov     #speed_hi, delay_hi
+
+	callf Music_Tick
+
+.Skip_Music:
 	jmpf Main_Loop
 
-;=======================;
-;    Include  Images    ;
-;=======================;
+;=============================;
+;    Include extra scripts    ;
+;=============================;
+	;images
 	.include        "./img/Len_img_1.asm"
+
+	;misc
+	.include		"./misc/music.asm"
 
 	; pad to valid VMU flash block (512-byte)
 	.cnop	0,$200
