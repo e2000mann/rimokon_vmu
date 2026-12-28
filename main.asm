@@ -14,7 +14,7 @@
 	reti	
 
 	.org	$1b
-	reti
+	jmpf	t1int
 	
 	.org	$23
 	reti	
