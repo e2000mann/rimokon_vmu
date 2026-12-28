@@ -1,3 +1,9 @@
+# built vmu code
 *.vms
+*.vmi
+
+# libraries
 /lib
+
+# misc
 .DS_Store
