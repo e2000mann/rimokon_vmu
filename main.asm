@@ -76,13 +76,14 @@ p3_last_input           =       $5
 
 ; Music bytes
 song_active				=		$60
-note_index				=		$61
+song_ptr_lo				=		$61
 note_timer				=		$62
 delay_lo				=		$63
 delay_hi				=		$64
+song_ptr_hi				=		$65
 
 ; to generate BPM: 40400 / (speed_lo * speed_hi)
-speed_lo				=		168
+speed_lo				=		120
 speed_hi				=		2
 
 ;=======================;
